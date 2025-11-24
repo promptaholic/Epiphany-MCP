@@ -1,0 +1,16 @@
+[Unit]
+Description=Epiphany MCP Server (SSE)
+After=network.target
+
+[Service]
+Type=simple
+User=macganos
+WorkingDirectory=/Users/macganos/Downloads/EpiphanyMCP
+Environment="EPIPHANY_API_KEY=ep_1ylUsjNCVTwDg5SZB5ZYmrXTj0zRrssAIgxKe-YjJ08"
+Environment="NODE_ENV=production"
+ExecStart=/usr/bin/mcp-proxy --port 8080 node epiphany-mcp-server.js
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

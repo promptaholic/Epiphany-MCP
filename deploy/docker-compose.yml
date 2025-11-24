@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  epiphany-mcp:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - EPIPHANY_API_KEY=${EPIPHANY_API_KEY}
+      - NODE_ENV=production
+    restart: unless-stopped
